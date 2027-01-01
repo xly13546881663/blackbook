@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>小黑书 BlackBook · 发现开源好物</title>
+<meta name="description" content="像刷小红书一样发现 GitHub 上的大众猎奇与免费平替开源项目。">
+<meta name="theme-color" content="#111111">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="小黑书">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="masthead">
+    <div class="mast-row">
+      <div class="brand"><span class="brand-mark">小黑书</span><span class="brand-en">BLACKBOOK</span></div>
+      <button id="installBtn" class="ghost-btn" type="button">装到主屏幕</button>
+    </div>
+    <p class="mast-sub">发现 GitHub 上的大众猎奇 · 免费平替 · 开源好物</p>
+    <div id="homeTools">
+      <button id="homeSearchBar" type="button" aria-label="打开搜索">⌕&nbsp; 搜项目、用途，如 PDF / 记账 / 本地大模型</button>
+      <nav id="catBar" aria-label="分类"></nav>
+      <div class="tool-row">
+        <label class="sort-wrap">排序
+          <select id="sortSel" aria-label="排序方式">
+            <option value="smart">智能推荐</option>
+            <option value="new">新收录</option>
+            <option value="pushed">最近推送</option>
+            <option value="stars">星标总数</option>
+            <option value="growth">区间涨星</option>
+          </select>
+        </label>
+        <button id="shuffleBtn" class="red-btn" type="button">换一批</button>
+      </div>
+      <p id="statusLine" class="status-line" role="status"></p>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="view-home" class="view">
+      <div id="feed" class="feed" aria-live="polite"></div>
+      <p id="feedEmpty" class="empty" hidden>这一类暂时没有卡片，点底部「刷新」从 GitHub 拉一批试试。</p>
+      <p class="fineprint">数据来自 GitHub 公开 API（免登录、免付费）。「快照净增」只在本机存有不同日期的星标快照时才显示，绝不估算。小黑书不会自动运行任何外部仓库的代码。</p>
+    </section>
+
+    <section id="view-fav" class="view" hidden>
+      <h2 class="page-title">我的收藏</h2>
+      <div id="interestBox"></div>
+      <div id="experimentBox"></div>
+      <h3 class="section-title">收藏的项目</h3>
+      <div id="favList"></div>
+      <h3 class="section-title">本地数据</h3>
+      <div class="data-box">
+        <p>收藏、快照与实验记录只存在这台设备的浏览器里（localStorage），不上传。换域名或换手机前先导出备份。</p>
+        <div class="btn-row">
+          <button id="exportBtn" class="red-btn" type="button">导出备份</button>
+          <label class="ghost-btn file-btn">导入备份<input id="importFile" type="file" accept="application/json" hidden></label>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-search" class="view" hidden>
+      <h2 class="page-title">搜索</h2>
+      <form id="searchForm" class="search-row">
+        <input id="searchInput" type="search" placeholder="搜项目、用途，如：PDF / 记账 / ollama" autocomplete="off">
+        <button class="red-btn" type="submit">搜 GitHub</button>
+      </form>
+      <div id="searchHistory"></div>
+      <p class="search-label">热门搜索</p>
+      <div id="hotWords" class="hot-words"></div>
+      <p id="searchStatus" class="status-line"></p>
+      <div id="searchResults" class="feed"></div>
+    </section>
+  </main>
+
+  <nav id="tabBar" aria-label="主导航">
+    <button type="button" data-tab="home" class="tab active"><span class="tab-ico">▦</span>首页</button>
+    <button type="button" data-tab="refresh" class="tab"><span class="tab-ico">↻</span>刷新</button>
+    <button type="button" data-tab="fav" class="tab"><span class="tab-ico">♥</span>收藏<span id="favBadge" class="badge" hidden></span></button>
+    <button type="button" data-tab="search" class="tab"><span class="tab-ico">⌕</span>搜索</button>
+  </nav>
+</div>
+
+<div id="detail" hidden role="dialog" aria-modal="true" aria-label="项目详情">
+  <div id="detailInner"></div>
+</div>
+<div id="toast" hidden role="status"></div>
+
+<script src="./data/seed.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
