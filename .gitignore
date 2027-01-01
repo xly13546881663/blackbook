@@ -1,0 +1,30 @@
+# ===== 密钥与凭证(脱敏: 永不入库) =====
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+credentials*.json
+token*.txt
+*secret*
+
+# ===== 小黑书本地数据备份(收藏/实测记录, 含个人数据) =====
+blackbook-backup*.json
+backup*.json
+
+# ===== 系统与编辑器 =====
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# ===== 依赖与构建产物(本项目纯静态, 一般用不到) =====
+node_modules/
+dist/
+__pycache__/
+*.log
+
+# PNG 图标由 icons/*.png.b64 在部署时还原(推送通道仅支持文本), 本地预览保留 png 本体
+icons/*.png
