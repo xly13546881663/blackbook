@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#111111"/>
+  <path d="M392 0h64v118l-32-26-32 26z" fill="#e60023"/>
+  <text x="256" y="300" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="118"
+        font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="6">小黑书</text>
+  <text x="256" y="372" font-family="Helvetica,Arial,sans-serif" font-size="34"
+        font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="10">BLACKBOOK</text>
+</svg>
